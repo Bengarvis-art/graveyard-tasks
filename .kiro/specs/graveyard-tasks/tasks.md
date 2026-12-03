@@ -1,0 +1,31 @@
+# Implementation Tasks — Graveyard Tasks
+
+- [x] 1. Scaffold the project
+  - [x] 1.1 Create `index.html`, `styles.css`, `app.js`, `README.md` in the project root
+  - [x] 1.2 Create `.kiro/specs/graveyard-tasks/` with requirements, design, tasks
+  - [x] 1.3 Create `.kiro/steering/` (product, tech) and `.kiro/hooks/`
+- [x] 2. Build the haunted UI (Costume Contest)
+  - [x] 2.1 Dark graveyard theme: moon, fog, floating ghosts, bats, glowing pumpkins
+  - [x] 2.2 Stats bar: alive, restless, laid to rest, souls saved, streak
+  - [x] 2.3 Responsive layout + reduced-motion support + keyboard focus styles
+- [x] 3. Implement task CRUD
+  - [x] 3.1 Add task form (title required, due date, priority, notes)
+  - [x] 3.2 Edit in place via the same form, with cancel
+  - [x] 3.3 Delete with toast confirmation
+- [x] 4. Implement completion, overdue, and streak logic
+  - [x] 4.1 Toggle done / bring back to life, record completedAt
+  - [x] 4.2 Overdue classification (date-only) and restless styling
+  - [x] 4.3 Streak computed from completion days
+- [x] 5. Implement filtering, search, and sorting
+  - [x] 5.1 Filters: All / Alive / Restless / Laid to rest, with counts
+  - [x] 5.2 Case-insensitive search over title and notes
+  - [x] 5.3 Sort by due date, priority, newest, oldest
+- [x] 6. Implement persistence
+  - [x] 6.1 Save to localStorage on every change (`graveyard-tasks-v1`)
+  - [x] 6.2 Seed three example tasks on first run; fall back on corrupt data
+  - [x] 6.3 Clear laid-to-rest tasks action
+- [x] 7. Verify and document
+  - [x] 7.1 `node --check app.js`; check HTML/CSS for broken references
+  - [x] 7.2 Write README.md and KIRO_USAGE.md
+  - [ ] 7.3 Record the demo video (< 3 min, public on YouTube) — owner task
+  - [ ] 7.4 Publish the GitHub repo and submit on Devpost — owner task

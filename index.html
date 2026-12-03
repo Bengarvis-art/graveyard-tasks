@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graveyard Tasks — Lay Your Tasks to Rest</title>
+<meta name="description" content="A haunted to-do app. Unfinished tasks rise as ghosts, completed tasks are laid to rest. Overdue tasks become restless spirits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="bat bat-1">🦇</div>
+  <div class="bat bat-2">🦇</div>
+  <div class="ghost-float ghost-1">👻</div>
+  <div class="ghost-float ghost-2">👻</div>
+  <div class="ghost-float ghost-3">👻</div>
+</div>
+<div class="fog fog-1" aria-hidden="true"></div>
+<div class="fog fog-2" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <span class="pumpkin" aria-hidden="true">🎃</span>
+      <div>
+        <h1 class="title">Graveyard Tasks</h1>
+        <p class="tagline">Unfinished tasks rise as ghosts. Finish them — and lay them to rest.</p>
+      </div>
+      <span class="pumpkin pumpkin-right" aria-hidden="true">🎃</span>
+    </div>
+
+    <div class="stats" role="group" aria-label="Graveyard statistics">
+      <div class="stat"><span class="stat-num" id="statAlive">0</span><span class="stat-label">👻 Alive</span></div>
+      <div class="stat stat-danger"><span class="stat-num" id="statRestless">0</span><span class="stat-label">😱 Restless</span></div>
+      <div class="stat stat-good"><span class="stat-num" id="statRest">0</span><span class="stat-label">🪦 Laid to rest</span></div>
+      <div class="stat stat-gold"><span class="stat-num" id="statSouls">0</span><span class="stat-label">✨ Souls saved</span></div>
+      <div class="stat stat-fire"><span class="stat-num" id="statStreak">0</span><span class="stat-label">🔥 Day streak</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="panel add-panel" aria-labelledby="add-heading">
+    <h2 id="add-heading" class="panel-title">🕯️ Summon a new task</h2>
+    <form id="taskForm" class="task-form">
+      <div class="field field-wide">
+        <label for="taskTitle">Task <span aria-hidden="true">*</span></label>
+        <input id="taskTitle" type="text" placeholder="e.g. Bury the laundry before midnight…" required maxlength="120" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="taskDue">Due date</label>
+        <input id="taskDue" type="date">
+      </div>
+      <div class="field">
+        <label for="taskPriority">Priority</label>
+        <select id="taskPriority">
+          <option value="low">🌙 Low — a whisper</option>
+          <option value="medium" selected>🕯️ Medium — a haunting</option>
+          <option value="high">🔥 High — a restless spirit</option>
+        </select>
+      </div>
+      <div class="field field-wide">
+        <label for="taskNotes">Notes <span class="optional">(optional)</span></label>
+        <input id="taskNotes" type="text" placeholder="Any last words for this task?" maxlength="200" autocomplete="off">
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitBtn">🎃 Summon task</button>
+      <button type="button" class="btn btn-ghost hidden" id="cancelEditBtn">Cancel edit</button>
+    </form>
+    <p class="hint" id="formHint">Tip: tasks past their due date turn restless — glowing red, rattling their chains.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="list-heading">
+    <div class="list-head">
+      <h2 id="list-heading" class="panel-title">🪦 The graveyard</h2>
+      <div class="controls">
+        <label class="sr-only" for="searchInput">Search tasks</label>
+        <input id="searchInput" type="search" placeholder="🔍 Search the graveyard…" autocomplete="off">
+        <label class="sr-only" for="sortSelect">Sort tasks</label>
+        <select id="sortSelect" aria-label="Sort tasks">
+          <option value="due">Sort: due date</option>
+          <option value="priority">Sort: priority</option>
+          <option value="newest">Sort: newest first</option>
+          <option value="oldest">Sort: oldest first</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" class="filter-btn active" data-filter="all">All <span class="count" id="countAll">0</span></button>
+      <button type="button" class="filter-btn" data-filter="alive">👻 Alive <span class="count" id="countAlive">0</span></button>
+      <button type="button" class="filter-btn" data-filter="restless">😱 Restless <span class="count" id="countRestless">0</span></button>
+      <button type="button" class="filter-btn" data-filter="done">🪦 Laid to rest <span class="count" id="countDone">0</span></button>
+    </div>
+
+    <ul id="taskList" class="task-list" aria-live="polite"></ul>
+    <div id="emptyState" class="empty-state">
+      <div class="empty-ghost">👻</div>
+      <p><strong>The graveyard is quiet…</strong></p>
+      <p>Too quiet. Summon a task above, and keep it from rising again.</p>
+    </div>
+    <div class="list-foot">
+      <button type="button" class="btn btn-small" id="clearDoneBtn">🧹 Clear laid-to-rest tasks</button>
+      <span class="foot-note" id="footNote"></span>
+    </div>
+  </section>
+
+  <section class="panel lore-panel" aria-labelledby="lore-heading">
+    <h2 id="lore-heading" class="panel-title">📜 How the haunting works</h2>
+    <ul class="lore">
+      <li><strong>👻 Alive</strong> — a task still walking. Finish it before its due date.</li>
+      <li><strong>😱 Restless</strong> — overdue. It rattles, glows red, and will not let you sleep.</li>
+      <li><strong>🪦 Laid to rest</strong> — completed. Its soul is saved, your streak grows.</li>
+      <li><strong>🔥 Streak</strong> — lay at least one task to rest every day to keep the flame alive.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>🎃 Graveyard Tasks — Kiroween 2026 · Costume Contest · Built with Kiro · Your tasks never leave your browser (localStorage only) · <span id="year"></span></p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
